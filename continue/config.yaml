@@ -1,0 +1,40 @@
+# This is your customized local profile for Qwen development
+name: MacStudio Qwen Setup
+version: 1.0.0
+schema: v1
+# This configures your local Chat and Agent model
+models:
+  - name: ollama_qwen30b
+    provider: ollama
+    model: qwen3-coder:30b
+    apiBase: http://localhost:11434
+    roles: [chat, edit, apply, autocomplete, embed, summarize]
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+# inline autocomplete engine
+tabAutocompleteModel:
+  name: Qwen3 Coder 30B
+  provider: ollama
+  model: qwen3-coder:30b
+  apiBase: http://localhost:11434
+# This hooks up your local codebase indexer
+embeddings:
+  provider: ollama
+  model: nomic-embed-text
+  apiBase: http://localhost:11434
+prompts:
+  - name: test
+    description: Unit test a function
+    prompt: |
+      Please write a complete suite of unit tests for this function. You should use the Jest testing framework.
+      The tests should cover all possible edge cases and should be as thorough as possible.
+      You should also include a description of each test case.
+# - uses: myprofile/my-favorite-prompt
+context:
+  - provider: file
+  - provider: folder
+  - provider: code
+  - provider: terminal
+  - provider: diff
+  - provider: codebase
